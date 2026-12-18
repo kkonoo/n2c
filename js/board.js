@@ -118,7 +118,7 @@ async function showCalendar() {
     const row = p => `<li><a href="${postUrl(p.board, p.id)}">
         <time datetime="${p.date}">${p.date.slice(5).replace('-', '.')}</time>${p.category ? `<span class="tag" data-cat="${esc(p.category)}">${esc(p.category)}</span>` : ''}
         <strong>${esc(p.title)}</strong>
-        ${p.board === 'seminars' && (p.place || p.time) ? `<small>${esc([p.place, p.time].filter(Boolean).join(' | '))}</small>` : ''}
+        ${p.place || p.time ? `<small>${esc([p.place, p.time].filter(Boolean).join(' | '))}</small>` : ''}
       </a></li>`;
     main.innerHTML = `<div class="cal-wrap">
       <div class="cal">
@@ -185,7 +185,8 @@ async function showPost() {
        [bi('연사·강사', 'Speaker'), esc([p.speaker, p.affiliation].filter(Boolean).join(' · '))],
        [bi('장소', 'Venue'), esc(p.place || '')]]
     : [[bi('작성일', 'Date'), dotDate(p.date)],
-       [bi('개최일', 'Event date'), p.eventDate ? `${dotDate(p.eventDate)} (${weekdayBi(p.eventDate)})` : '']];
+       [bi('개최일', 'Event date'), p.eventDate ? `${dotDate(p.eventDate)} (${weekdayBi(p.eventDate)})` : ''],
+       [bi('장소', 'Venue'), esc(p.place || '')]];
   const cat = type === 'seminars' ? SEMINAR_TAG : p.category;
   const links = (p.links || []).filter(l => safeUrl(l.url));
   // 사진 첨부는 본문 위에 그림으로 보여 줘요 (소식 사진, 세미나 포스터 등)
