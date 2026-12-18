@@ -321,6 +321,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
 .cp-pi { margin: 0; font-size: 14.5px; color: var(--muted); }
 .cp-pi b { color: var(--text); }
 .vision-links { display: flex; flex-wrap: wrap; gap: 0 28px; }
+#about .strategy { margin-bottom: 28px; }
+#about .strategy li { background: var(--surface-2); }
 
 .partners {
   display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 10px 40px;
