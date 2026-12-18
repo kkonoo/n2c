@@ -14,8 +14,8 @@ export const BOARDS = {
 };
 
 export const boardType = v => (v in BOARDS ? v : 'notices');
-// 세미나·워크숍 글은 따로 모아 두지만, 게시판에서는 사업단 소식 안에 이 말머리로 함께 보여요
-export const listType = type => (type === 'seminars' ? 'news' : type);
+// 세미나·워크숍 글은 따로 모아 두지만, 게시판에서는 공지사항 안에 이 말머리로 함께 보여요
+export const listType = type => (type === 'seminars' ? 'notices' : type);
 export const SEMINAR_TAG = '세미나/워크숍';
 
 const DAY_KO = ['일', '월', '화', '수', '목', '금', '토'];
@@ -122,7 +122,7 @@ export async function listPosts(type, n, after) {
   return { posts: snap.docs.map(toPost), last: snap.docs.at(-1) };
 }
 
-// 게시판의 글을 모두 최신순으로 (소식과 세미나를 섞어 보여 줄 때)
+// 게시판의 글을 모두 최신순으로 (공지와 세미나를 섞어 보여 줄 때)
 export async function allPosts(type) {
   const { db, fs } = await firestore();
   const snap = await fs.getDocs(fs.query(fs.collection(db, type), fs.orderBy('date', 'desc')));
@@ -133,12 +133,6 @@ export async function allPosts(type) {
 export async function countPosts(type) {
   const { db, fs } = await firestore();
   return (await fs.getCountFromServer(fs.collection(db, type))).data().count;
-}
-
-export async function pinnedPosts(type) {
-  const { db, fs } = await firestore();
-  const snap = await fs.getDocs(fs.query(fs.collection(db, type), fs.where('pinned', '==', true)));
-  return snap.docs.map(toPost).sort(byDateDesc);
 }
 
 // 분류가 같은 공지 (예: 규정, 모집)

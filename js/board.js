@@ -1,6 +1,6 @@
 // 게시판 목록(board.html)과 글 보기(post.html)
 import {
-  enabled, BOARDS, boardType, listType, SEMINAR_TAG, listPosts, allPosts, countPosts, pinnedPosts, getPost, MSG, bi, pageNumbers,
+  enabled, BOARDS, boardType, listType, SEMINAR_TAG, listPosts, allPosts, countPosts, getPost, MSG, bi, pageNumbers,
   postItem, esc, dotDate, weekdayBi, renderBody, safeUrl, IMAGE, isImage, photoImg,
 } from './posts.js';
 
@@ -49,46 +49,39 @@ function pageSize() {
 
 // 고정 글은 쪽마다 맨 위에 따로 보여 주고, 쪽 번호 목록에서는 빼요.
 // 전체 글 수만 세고, 보려는 쪽까지만 불러와요 (주소의 &page=)
-// 사업단 소식은 세미나·워크숍 글과 섞어 날짜순으로 보여 줘요 (글이 많지 않아 모두 불러와요)
 async function showBoard() {
-  if (board === 'news') return showMerged();
+  if (board === 'notices') return showNotices();
   const PAGE = pageSize();
-  const [pinned, total] = await Promise.all([pinnedPosts(type), countPosts(type)]);
+  const total = await countPosts(type);
   if (!total) {
     main.innerHTML = msg(MSG.empty);
     return;
   }
-  const pinnedIds = new Set(pinned.map(p => p.id));
-  const lastPage = Math.max(1, Math.ceil((total - pinned.length) / PAGE));
+  const lastPage = Math.max(1, Math.ceil(total / PAGE));
   const page = Math.min(lastPage, Math.max(1, parseInt(params.get('page'), 10) || 1));
-  const kept = [];
-  for (let after; kept.length < page * PAGE;) {
-    const n = page * PAGE - kept.length + pinnedIds.size;
-    const { posts, last } = await listPosts(type, n, after);
-    kept.push(...posts.filter(p => !pinnedIds.has(p.id)));
-    if (posts.length < n) break;
-    after = last;
-  }
-  const shown = kept.slice((page - 1) * PAGE, page * PAGE);
-  drawList(PAGE, page, lastPage, total,
-    pinned.map(p => postItem(type, p, true)).join('') + shown.map(p => postItem(type, p)).join(''));
+  const { posts } = await listPosts(type, page * PAGE);
+  drawList(PAGE, page, lastPage, total, posts.slice((page - 1) * PAGE).map(p => postItem(type, p)).join(''));
 }
 
-async function showMerged() {
+// 공지사항은 세미나·워크숍 글과 섞어 날짜순으로 보여 줘요 (글이 많지 않아 모두 불러와요)
+async function showNotices() {
   const PAGE = pageSize();
-  const [news, seminars] = await Promise.all([allPosts('news'), allPosts('seminars')]);
-  const all = [
-    ...news.map(p => ({ ...p, board: 'news' })),
+  const [notices, seminars] = await Promise.all([allPosts('notices'), allPosts('seminars')]);
+  const pinned = notices.filter(p => p.pinned);
+  const rest = [
+    ...notices.filter(p => !p.pinned).map(p => ({ ...p, board: 'notices' })),
     ...seminars.map(p => ({ ...p, board: 'seminars', category: SEMINAR_TAG })),
   ].sort((a, b) => b.date.localeCompare(a.date));
-  if (!all.length) {
+  const total = pinned.length + rest.length;
+  if (!total) {
     main.innerHTML = msg(MSG.empty);
     return;
   }
-  const lastPage = Math.max(1, Math.ceil(all.length / PAGE));
+  const lastPage = Math.max(1, Math.ceil(rest.length / PAGE));
   const page = Math.min(lastPage, Math.max(1, parseInt(params.get('page'), 10) || 1));
-  drawList(PAGE, page, lastPage, all.length,
-    all.slice((page - 1) * PAGE, page * PAGE).map(p => postItem(p.board, p)).join(''));
+  drawList(PAGE, page, lastPage, total,
+    pinned.map(p => postItem('notices', p, true)).join('')
+    + rest.slice((page - 1) * PAGE, page * PAGE).map(p => postItem(p.board, p)).join(''));
 }
 
 function drawList(PAGE, page, lastPage, total, rows) {
