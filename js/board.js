@@ -1,10 +1,12 @@
 // 게시판 목록(board.html)과 글 보기(post.html)
 import {
   enabled, BOARDS, boardType, listType, SEMINAR_TAG, listPosts, allPosts, countPosts, getPost, MSG, bi, pageNumbers,
-  postItem, esc, dotDate, weekdayBi, renderBody, safeUrl, IMAGE, isImage, photoImg,
+  postItem, postUrl, today, esc, dotDate, weekdayBi, renderBody, safeUrl, IMAGE, isImage, photoImg,
 } from './posts.js';
 
 const SIZES = [10, 25, 50, 100];
+const DAYS = [['일', 'Sun'], ['월', 'Mon'], ['화', 'Tue'], ['수', 'Wed'], ['목', 'Thu'], ['금', 'Fri'], ['토', 'Sat']];
+const MONTH_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const SIZE_KEY = 'n2c-board-page-size';
 const params = new URLSearchParams(location.search);
 const type = boardType(params.get('type'));
@@ -51,6 +53,7 @@ function pageSize() {
 // 전체 글 수만 세고, 보려는 쪽까지만 불러와요 (주소의 &page=)
 async function showBoard() {
   if (board === 'notices') return showNotices();
+  if (board === 'news' && params.get('view') !== 'list') return showCalendar();
   const PAGE = pageSize();
   const total = await countPosts(type);
   if (!total) {
@@ -82,6 +85,68 @@ async function showNotices() {
   drawList(PAGE, page, lastPage, total,
     pinned.map(p => postItem('notices', p, true)).join('')
     + rest.slice((page - 1) * PAGE, page * PAGE).map(p => postItem(p.board, p)).join(''));
+}
+
+// 사업단 소식: 월간 캘린더와 그달 목록. 소식 글은 쓴 날, 세미나·워크숍은 여는 날에 보여요.
+// 달은 주소의 &month=2026-12, 없으면 이번 달
+async function showCalendar() {
+  const [news, seminars] = await Promise.all([allPosts('news'), allPosts('seminars')]);
+  const items = [
+    ...news.map(p => ({ ...p, board: 'news' })),
+    ...seminars.map(p => ({ ...p, board: 'seminars', category: SEMINAR_TAG })),
+  ].sort((a, b) => a.date.localeCompare(b.date));
+  const now = today();
+  let [y, m] = (/^\d{4}-\d{2}$/.test(params.get('month') || '') ? params.get('month') : now.slice(0, 7)).split('-').map(Number);
+
+  const draw = () => {
+    const ym = `${y}-${String(m).padStart(2, '0')}`;
+    const inMonth = items.filter(p => p.date.startsWith(ym));
+    const first = new Date(y, m - 1, 1).getDay();
+    const days = new Date(y, m, 0).getDate();
+    const cells = [];
+    for (let i = 0; i < first; i++) cells.push('<div class="cal-d off"></div>');
+    for (let d = 1; d <= days; d++) {
+      const date = `${ym}-${String(d).padStart(2, '0')}`;
+      const dow = (first + d - 1) % 7;
+      const cls = ['cal-d', dow === 0 && 'sun', dow === 6 && 'sat', date === now && 'today'].filter(Boolean).join(' ');
+      const chips = inMonth.filter(p => p.date === date)
+        .map(p => `<a class="tag chip" data-cat="${esc(p.category || '')}" href="${postUrl(p.board, p.id)}" title="${esc(p.title)}">${esc(p.title)}</a>`).join('');
+      cells.push(`<div class="${cls}"><b>${d}</b>${chips}</div>`);
+    }
+    while (cells.length % 7) cells.push('<div class="cal-d off"></div>');
+    const week = DAYS.map(([ko, en], i) => `<div class="cal-w${i === 0 ? ' sun' : i === 6 ? ' sat' : ''}">${bi(ko, en)}</div>`).join('');
+    const row = p => `<li><a href="${postUrl(p.board, p.id)}">
+        <time datetime="${p.date}">${p.date.slice(5).replace('-', '.')}</time>${p.category ? `<span class="tag" data-cat="${esc(p.category)}">${esc(p.category)}</span>` : ''}
+        <strong>${esc(p.title)}</strong>
+        ${p.board === 'seminars' && (p.place || p.time) ? `<small>${esc([p.place, p.time].filter(Boolean).join(' | '))}</small>` : ''}
+      </a></li>`;
+    main.innerHTML = `<div class="cal-wrap">
+      <div class="cal">
+        <div class="cal-top">
+          <strong>${bi(`${y}년 ${m}월`, `${MONTH_EN[m - 1]} ${y}`)}</strong>
+          <span class="cal-nav">
+            <button type="button" data-step="-1" aria-label="이전 달 Previous month">‹</button>
+            <button type="button" data-step="1" aria-label="다음 달 Next month">›</button>
+          </span>
+        </div>
+        <div class="cal-grid">${week}${cells.join('')}</div>
+      </div>
+      <div class="cal-list">
+        <div class="cal-list-head"><strong>${bi(`${m}월 소식`, MONTH_EN[m - 1])}</strong>
+          <a class="more" href="board.html?type=news&view=list">${bi('전체 목록', 'All posts')}</a></div>
+        <ul>${inMonth.length ? inMonth.map(row).join('') : `<li class="empty">${bi('이달에는 소식이 없어요.', 'Nothing this month.')}</li>`}</ul>
+      </div>
+    </div>`;
+    main.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
+      m += Number(b.dataset.step);
+      if (m < 1) { m = 12; y--; }
+      if (m > 12) { m = 1; y++; }
+      history.replaceState(null, '', `board.html?type=news&month=${y}-${String(m).padStart(2, '0')}`);
+      draw();
+      main.querySelector(`[data-step="${b.dataset.step}"]`).focus();
+    }));
+  };
+  draw();
 }
 
 function drawList(PAGE, page, lastPage, total, rows) {
