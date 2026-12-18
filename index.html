@@ -80,19 +80,45 @@
 
 <main>
 
-  <section class="hero">
-    <img class="hero-art" src="img/hero-vesicles.jpg" alt="">
-    <div class="wrap hero-inner">
-      <div class="hero-title">
-        <img class="hero-plaque" src="img/plaque.jpg" alt="교육부 글로컬랩(2026) 경북대학교 세포기질연구소 현판" width="720" height="540">
+  <section class="hero-slider" aria-roledescription="carousel" aria-label="N2C">
+    <div class="slide hero is-on" role="group" aria-roledescription="slide" aria-label="1 / 3">
+      <img class="hero-art" src="img/hero-vesicles.jpg" alt="">
+      <div class="wrap hero-inner">
         <h1><span lang="ko">식물에서 찾은 나노베지클로<br>새로운 항암 치료를 엽니다</span><span lang="en">Opening new cancer treatments with nanovesicles from plants</span></h1>
-      </div>
-      <p class="lead"><span lang="ko">경북대학교 세포·기질연구소 천연나노융합사업단(N2C)은 식물 유래 나노베지클(PDNV)에서 항암 치료제를 찾고, 이를 먹는 항암제로 만드는 엔지니어링과 체액 기반 동반진단까지 함께 개발합니다.</span><span lang="en">The Natural Nano Convergence Center (N2C) at KNU’s Cell &amp; Matrix Research Institute discovers anticancer therapeutics in plant-derived nanovesicles (PDNVs), engineers them into oral drugs and develops companion diagnostics from body fluids.</span></p>
-      <div class="hero-actions">
-        <a class="btn primary" href="about.html"><span lang="ko">사업단 소개</span><span lang="en">About N2C</span></a>
-        <a class="btn ghost" href="research.html#core"><span lang="ko">핵심과제 보기</span><span lang="en">Core projects</span></a>
+        <p class="lead"><span lang="ko">경북대학교 세포·기질연구소 천연나노융합사업단(N2C)은 식물 유래 나노베지클(PDNV)에서 항암 치료제를 찾고, 이를 먹는 항암제로 만드는 엔지니어링과 체액 기반 동반진단까지 함께 개발합니다.</span><span lang="en">The Natural Nano Convergence Center (N2C) at KNU’s Cell &amp; Matrix Research Institute discovers anticancer therapeutics in plant-derived nanovesicles (PDNVs), engineers them into oral drugs and develops companion diagnostics from body fluids.</span></p>
+        <div class="hero-actions">
+          <a class="btn primary" href="about.html"><span lang="ko">사업단 소개</span><span lang="en">About N2C</span></a>
+          <a class="btn ghost" href="research.html#core"><span lang="ko">핵심과제 보기</span><span lang="en">Core projects</span></a>
+        </div>
       </div>
     </div>
+    <div class="slide hero slide-glocal" role="group" aria-roledescription="slide" aria-label="2 / 3">
+      <img class="hero-art" src="img/med-building.jpg" alt="">
+      <div class="wrap hero-inner">
+        <img class="slide-plaque" src="img/plaque.jpg" alt="교육부 글로컬랩(2026) 경북대학교 세포기질연구소 현판" width="720" height="540">
+        <div>
+          <p class="slide-eyebrow"><span lang="ko">2026 교육부 글로컬랩(거점형) 선정</span><span lang="en">2026 Ministry of Education Glocal Lab (hub type)</span></p>
+          <h2 class="slide-title"><span lang="ko">지역에서 시작해<br>세계로 잇는 기초연구 거점</span><span lang="en">A basic research hub<br>from the region to the world</span></h2>
+          <p class="lead"><span lang="ko">경북대학교 세포·기질연구소가 9년 동안 식물 유래 나노항암치료제 원천기술을 개발합니다.</span><span lang="en">Over nine years, KNU’s Cell &amp; Matrix Research Institute develops core technologies for plant-derived nano-anticancer therapeutics.</span></p>
+          <div class="hero-actions"><a class="btn primary" href="about.html"><span lang="ko">사업단 소개</span><span lang="en">About N2C</span></a></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide hero slide-talent" role="group" aria-roledescription="slide" aria-label="3 / 3">
+      <img class="slide-mark" src="img/n2c-mark.png" alt="">
+      <div class="wrap hero-inner">
+        <p class="slide-eyebrow">Local Roots, Global Wings</p>
+        <h2 class="slide-title"><span lang="ko">지역에 뿌리내리고<br>세계로 날개를 펴는 연구자</span><span lang="en">Researchers rooted in the region,<br>reaching the world</span></h2>
+        <p class="lead"><span lang="ko">박사후연구원부터 대학원생, 학부생, 지역 고교생까지 AI와 바이오, 공학을 잇는 융합 인재 프로그램을 운영합니다.</span><span lang="en">From postdocs to graduate, undergraduate and local high school students, our programs train researchers who bridge AI, biology and engineering.</span></p>
+        <div class="hero-actions">
+          <a class="btn primary" href="programs.html"><span lang="ko">프로그램 보기</span><span lang="en">Programs</span></a>
+          <a class="btn ghost" href="apply.html#open"><span lang="ko">모집 공고</span><span lang="en">Open calls</span></a>
+        </div>
+      </div>
+    </div>
+    <button class="slide-arrow prev" type="button" aria-label="이전 / Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="slide-arrow next" type="button" aria-label="다음 / Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    <div class="slide-dots"><button type="button" aria-label="1"></button><button type="button" aria-label="2"></button><button type="button" aria-label="3"></button></div>
   </section>
 
   <section class="section" id="notice">
@@ -132,101 +158,63 @@
   </section>
 
   <section class="section" id="about">
-    <div class="wrap about-grid">
-      <div class="greeting">
-        <p class="eyebrow"><span lang="ko">사업단 비전</span><span lang="en">Our vision</span></p>
-        <h2><span lang="ko">암 질환 제어를 위한<br>나노베지클 치료제 글로컬 리더</span><span lang="en">A glocal leader in<br>nanovesicle cancer therapeutics</span></h2>
-        <p><span lang="ko">천연나노융합사업단(N2C)은 2026년 교육부 글로컬랩(거점형)에 선정된 경북대학교 세포·기질연구소의 사업단입니다. 지역 혁신을 이끄는 기초연구 생태계 거점을 목표로, 9년 동안 ‘식물 유래 나노항암치료제 원천기술 개발’을 수행합니다.</span><span lang="en">The Natural Nano Convergence Center (N2C) is the Glocal Lab of the Cell &amp; Matrix Research Institute at Kyungpook National University, selected by the Ministry of Education in 2026. Over nine years it develops core technologies for plant-derived nano-anticancer therapeutics, building a basic research hub that drives regional innovation.</span></p>
-        <div class="sign-row">
-          <p class="sign"><span><span lang="ko">사업단장</span><span lang="en">Director</span></span> <b><span lang="ko">백문창</span><span lang="en">Moon-Chang Baek</span></b> <small><span lang="ko">세포·기질연구소장 · 분자의학교실 교수</span><span lang="en">Director of CMRI · Professor of Molecular Medicine</span></small></p>
-          <a class="text-link" href="about.html"><span lang="ko">사업단 소개 자세히 보기</span><span lang="en">More about N2C</span></a>
-        </div>
-      </div>
-      <nav class="quick-links" aria-label="About N2C">
-        <a href="about.html#director"><b><span lang="ko">사업단장</span><span lang="en">Director</span></b><span><span lang="ko">약력과 나노베지클 연구 20년</span><span lang="en">Career and 20 years of nanovesicle research</span></span></a>
-        <a href="about.html#people"><b><span lang="ko">구성원</span><span lang="en">People</span></b><span><span lang="ko">그룹별 연구진 · 참여교수</span><span lang="en">Investigators and faculty</span></span></a>
-        <a href="about.html#partners"><b><span lang="ko">참여·자문 기관</span><span lang="en">Partners and advisors</span></b><span><span lang="ko">K-MEDI hub · KIST · 경북대병원 · 11개 기업</span><span lang="en">K-MEDI hub · KIST · KNUH · 11 companies</span></span></a>
-        <a href="about.html#organization"><b><span lang="ko">추진 체계</span><span lang="en">Governance</span></b><span><span lang="ko">운영 · 평가 · 자문 위원회</span><span lang="en">Steering, evaluation and advisory committees</span></span></a>
-      </nav>
-    </div>
-
-    <div class="wrap" id="phases">
-      <ol class="eras" aria-label="Roadmap">
-        <li class="now">
-          <p class="era-name"><span lang="ko">1단계</span><span lang="en">Phase 1</span> <time>2026.9 – 2029.2</time></p>
-          <h3><span lang="ko">원천 소재 발굴 및 기반 기술 구축</span><span lang="en">Source materials and core technologies</span><small>Discovery &amp; Foundation</small></h3>
-          <ul>
-            <li><span lang="ko">AI 기반 식물 나노베지클 DB와 면역항암 스크리닝</span><span lang="en">AI-based plant nanovesicle database and immuno-oncology screening</span></li>
-            <li><span lang="ko">PDNV 모방 생체고분자 코팅으로 위장관 안정성 확보</span><span lang="en">PDNV-mimetic biopolymer coatings for stability in the gut</span></li>
-            <li><span lang="ko">체액 기반 동반진단칩 개발</span><span lang="en">Companion diagnostic chip for body fluids</span></li>
-          </ul>
-        </li>
-        <li>
-          <p class="era-name"><span lang="ko">2단계</span><span lang="en">Phase 2</span> <time>2029.3 – 2032.2</time></p>
-          <h3><span lang="ko">고효율 전달체 최적화 및 효능 기전 규명</span><span lang="en">Efficient carriers and mechanisms of efficacy</span><small>Optimization &amp; Mechanism</small></h3>
-          <ul>
-            <li><span lang="ko">PDNV 안의 유효성분 동정과 작용기전 규명</span><span lang="en">Active ingredients and mode of action of PDNVs</span></li>
-            <li><span lang="ko">장 미세환경 반응형 펩타이드로 흡수 효율 극대화</span><span lang="en">Gut-responsive peptides for maximum absorption</span></li>
-            <li><span lang="ko">동반진단칩 신뢰성 검증</span><span lang="en">Reliability testing of the diagnostic chip</span></li>
-          </ul>
-        </li>
-        <li>
-          <p class="era-name"><span lang="ko">3단계</span><span lang="en">Phase 3</span> <time>2032.3 – 2035.8</time></p>
-          <h3><span lang="ko">전임상 유효성 확립 및 실용화 기반 마련</span><span lang="en">Preclinical efficacy and a path to the clinic</span><small>Preclinical &amp; Commercialization</small></h3>
-          <ul>
-            <li><span lang="ko">전임상 시험과 기술이전·실용화 준비</span><span lang="en">Preclinical studies, technology transfer and translation</span></li>
-            <li><span lang="ko">종양·면역세포 표적 약물 전달</span><span lang="en">Drug delivery targeted to tumor and immune cells</span></li>
-            <li><span lang="ko">동반진단칩 전임상 검증과 시작품 제작</span><span lang="en">Preclinical validation and prototypes of the chip</span></li>
-          </ul>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section glocal" id="core">
     <div class="wrap">
-      <div class="glocal-head">
+      <div class="vision-head">
         <div>
-          <p class="eyebrow"><span lang="ko">핵심과제</span><span lang="en">Core project</span></p>
-          <h2><span lang="ko">식물 유래 나노항암치료제<br>원천기술 개발</span><span lang="en">Core technologies for plant-derived<br>nano-anticancer therapeutics</span></h2>
+          <p class="eyebrow"><span lang="ko">사업단 비전 | 핵심과제</span><span lang="en">Vision | Core projects</span></p>
+          <h2><span lang="ko">암 질환 제어를 위한<br>나노베지클 치료제 글로컬 리더</span><span lang="en">A glocal leader in<br>nanovesicle cancer therapeutics</span></h2>
         </div>
-        <p class="glocal-desc"><span lang="ko">세 연구 그룹이 후보 물질 발굴부터 먹는 항암제 엔지니어링, 치료 반응을 살피는 동반진단까지 하나의 치료제 개발 파이프라인으로 이어집니다.</span><span lang="en">Three research groups form one drug development pipeline, from finding candidates to engineering oral anticancer drugs and companion diagnostics that track treatment response.</span> <span class="period"><span lang="ko">최종 목표 · 식물 유래 나노베지클 기반 항암 치료제 실용화 플랫폼 구축 및 확산</span><span lang="en">Final goal: a platform that brings plant nanovesicle cancer therapeutics into practical use</span></span></p>
+        <div>
+          <p class="vision-desc"><span lang="ko">세 연구 그룹이 후보 물질 발굴부터 먹는 항암제 엔지니어링, 치료 반응을 살피는 동반진단까지 하나의 파이프라인으로 9년 동안 ‘식물 유래 나노항암치료제 원천기술 개발’을 수행합니다.</span><span lang="en">Three research groups form one pipeline, from finding candidates to engineering oral anticancer drugs and companion diagnostics, developing core technologies for plant-derived nano-anticancer therapeutics over nine years.</span></p>
+          <p class="sign"><span><span lang="ko">사업단장</span><span lang="en">Director</span></span> <b><span lang="ko">백문창</span><span lang="en">Moon-Chang Baek</span></b> <small><span lang="ko">세포·기질연구소장 | 분자의학교실 교수</span><span lang="en">Director of CMRI | Professor of Molecular Medicine</span></small></p>
+        </div>
       </div>
-
-      <ul class="strategy" aria-label="CMRI">
-        <li><b>C</b><small>Convergence</small><span lang="ko">융합 연구</span><span lang="en">Convergence research</span></li>
-        <li><b>M</b><small>Manpower</small><span lang="ko">인력 양성</span><span lang="en">Talent development</span></li>
-        <li><b>R</b><small>Regional</small><span lang="ko">지역 혁신</span><span lang="en">Regional innovation</span></li>
-        <li><b>I</b><small>International</small><span lang="ko">세계적 확산</span><span lang="en">Global reach</span></li>
-      </ul>
-
-      <div class="axis-grid">
-        <article class="axis">
-          <span class="axis-no"><span lang="ko">핵심과제 1</span><span lang="en">Core project 1</span></span>
-          <h3><span lang="ko">치료제 발굴</span><span lang="en">Drug discovery</span></h3>
-          <p><span lang="ko">AI 기반 식물 나노베지클 DB와 면역항암 스크리닝으로 후보 PDNV를 찾고, 유효성분과 작용기전을 밝혀 동물모델 효능 검증과 실용화로 잇습니다.</span><span lang="en">We find candidate PDNVs with an AI-based plant nanovesicle database and immuno-oncology screening, identify their active ingredients and mechanisms, and carry them through animal studies toward practical use.</span></p>
-          <p class="lead-pi"><span lang="ko">책임 백문창 교수</span><span lang="en">Lead: Prof. Moon-Chang Baek</span></p>
-        </article>
-        <article class="axis">
-          <span class="axis-no"><span lang="ko">핵심과제 2</span><span lang="en">Core project 2</span></span>
-          <h3><span lang="ko">엔지니어링</span><span lang="en">Engineering</span></h3>
-          <p><span lang="ko">PDNV를 닮은 생체고분자 코팅과 장 미세환경에 반응하는 펩타이드로 위장관 안정성과 장내 흡수를 높여, 주사 대신 먹는 항암제를 만듭니다.</span><span lang="en">With PDNV-mimetic biopolymer coatings and gut-responsive peptides we improve stability and absorption in the gut, making anticancer drugs that are swallowed instead of injected.</span></p>
-          <p class="lead-pi"><span lang="ko">책임 민경익 교수</span><span lang="en">Lead: Prof. Kyoung-Ik Min</span></p>
-        </article>
-        <article class="axis">
-          <span class="axis-no"><span lang="ko">핵심과제 3</span><span lang="en">Core project 3</span></span>
-          <h3><span lang="ko">동반진단</span><span lang="en">Companion diagnostics</span></h3>
-          <p><span lang="ko">반도체 공정 기반 칩으로 혈액 속 나노베지클을 분리·분석해 치료할 환자를 고르고, 치료 반응을 예측하고 모니터링합니다.</span><span lang="en">Semiconductor-based chips isolate and analyze nanovesicles in blood to select patients, predict their response and monitor treatment.</span></p>
-          <p class="lead-pi"><span lang="ko">책임 박홍식 교수</span><span lang="en">Lead: Prof. Hong-Sik Park</span></p>
-        </article>
+      <div class="cp" id="core">
+        <div class="cp-list" role="tablist" aria-label="핵심과제">
+          <button class="cp-tab" type="button" role="tab" id="cp-tab-1" aria-controls="cp-1" aria-selected="true"><small><span lang="ko">핵심과제 1</span><span lang="en">Core project 1</span></small><span lang="ko">치료제 발굴</span><span lang="en">Drug discovery</span></button>
+          <button class="cp-tab" type="button" role="tab" id="cp-tab-2" aria-controls="cp-2" aria-selected="false"><small><span lang="ko">핵심과제 2</span><span lang="en">Core project 2</span></small><span lang="ko">엔지니어링</span><span lang="en">Engineering</span></button>
+          <button class="cp-tab" type="button" role="tab" id="cp-tab-3" aria-controls="cp-3" aria-selected="false"><small><span lang="ko">핵심과제 3</span><span lang="en">Core project 3</span></small><span lang="ko">동반진단</span><span lang="en">Companion diagnostics</span></button>
+        </div>
+        <div class="cp-detail" role="tabpanel" id="cp-1" aria-labelledby="cp-tab-1">
+          <div class="cp-art"><img src="img/hero-vesicles.jpg" alt="" loading="lazy"></div>
+          <div class="cp-body">
+            <p class="cp-no"><span lang="ko">핵심과제 1</span><span lang="en">Core project 1</span> | Discovery</p>
+            <h3><span lang="ko">치료제 발굴</span><span lang="en">Drug discovery</span></h3>
+            <p><span lang="ko">AI 기반 식물 나노베지클 DB와 면역항암 스크리닝으로 후보 PDNV를 찾고, 유효성분과 작용기전을 밝혀 동물모델 효능 검증과 실용화로 잇습니다.</span><span lang="en">We find candidate PDNVs with an AI-based plant nanovesicle database and immuno-oncology screening, identify their active ingredients and mechanisms, and carry them through animal studies toward practical use.</span></p>
+            <ol class="cp-steps"><li><b><span lang="ko">1단계</span><span lang="en">Phase 1</span></b><time>2026.9 – 2029.2</time><span lang="ko">AI 기반 식물 나노베지클 DB와 면역항암 스크리닝</span><span lang="en">AI-based plant nanovesicle database and immuno-oncology screening</span></li><li><b><span lang="ko">2단계</span><span lang="en">Phase 2</span></b><time>2029.3 – 2032.2</time><span lang="ko">PDNV 안의 유효성분 동정과 작용기전 규명</span><span lang="en">Active ingredients and mode of action of PDNVs</span></li><li><b><span lang="ko">3단계</span><span lang="en">Phase 3</span></b><time>2032.3 – 2035.8</time><span lang="ko">전임상 시험과 기술이전·실용화 준비</span><span lang="en">Preclinical studies, technology transfer and translation</span></li></ol>
+            <p class="cp-pi"><span lang="ko">책임</span><span lang="en">Lead</span> <b><span lang="ko">백문창 교수</span><span lang="en">Prof. Moon-Chang Baek</span></b></p>
+          </div>
+        </div>
+        <div class="cp-detail" role="tabpanel" id="cp-2" aria-labelledby="cp-tab-2" hidden>
+          <div class="cp-art"><img src="img/hero-vesicles.jpg" alt="" loading="lazy"></div>
+          <div class="cp-body">
+            <p class="cp-no"><span lang="ko">핵심과제 2</span><span lang="en">Core project 2</span> | Engineering</p>
+            <h3><span lang="ko">엔지니어링</span><span lang="en">Engineering</span></h3>
+            <p><span lang="ko">PDNV를 닮은 생체고분자 코팅과 장 미세환경에 반응하는 펩타이드로 위장관 안정성과 장내 흡수를 높여, 주사 대신 먹는 항암제를 만듭니다.</span><span lang="en">With PDNV-mimetic biopolymer coatings and gut-responsive peptides we improve stability and absorption in the gut, making anticancer drugs that are swallowed instead of injected.</span></p>
+            <ol class="cp-steps"><li><b><span lang="ko">1단계</span><span lang="en">Phase 1</span></b><time>2026.9 – 2029.2</time><span lang="ko">PDNV 모방 생체고분자 코팅으로 위장관 안정성 확보</span><span lang="en">PDNV-mimetic biopolymer coatings for stability in the gut</span></li><li><b><span lang="ko">2단계</span><span lang="en">Phase 2</span></b><time>2029.3 – 2032.2</time><span lang="ko">장 미세환경 반응형 펩타이드로 흡수 효율 극대화</span><span lang="en">Gut-responsive peptides for maximum absorption</span></li><li><b><span lang="ko">3단계</span><span lang="en">Phase 3</span></b><time>2032.3 – 2035.8</time><span lang="ko">종양·면역세포 표적 약물 전달</span><span lang="en">Drug delivery targeted to tumor and immune cells</span></li></ol>
+            <p class="cp-pi"><span lang="ko">책임</span><span lang="en">Lead</span> <b><span lang="ko">민경익 교수</span><span lang="en">Prof. Kyoung-Ik Min</span></b></p>
+          </div>
+        </div>
+        <div class="cp-detail" role="tabpanel" id="cp-3" aria-labelledby="cp-tab-3" hidden>
+          <div class="cp-art"><img src="img/hero-vesicles.jpg" alt="" loading="lazy"></div>
+          <div class="cp-body">
+            <p class="cp-no"><span lang="ko">핵심과제 3</span><span lang="en">Core project 3</span> | Diagnostics</p>
+            <h3><span lang="ko">동반진단</span><span lang="en">Companion diagnostics</span></h3>
+            <p><span lang="ko">반도체 공정 기반 칩으로 혈액 속 나노베지클을 분리·분석해 치료할 환자를 고르고, 치료 반응을 예측하고 모니터링합니다.</span><span lang="en">Semiconductor-based chips isolate and analyze nanovesicles in blood to select patients, predict their response and monitor treatment.</span></p>
+            <ol class="cp-steps"><li><b><span lang="ko">1단계</span><span lang="en">Phase 1</span></b><time>2026.9 – 2029.2</time><span lang="ko">체액 기반 동반진단칩 개발</span><span lang="en">Companion diagnostic chip for body fluids</span></li><li><b><span lang="ko">2단계</span><span lang="en">Phase 2</span></b><time>2029.3 – 2032.2</time><span lang="ko">동반진단칩 신뢰성 검증</span><span lang="en">Reliability testing of the diagnostic chip</span></li><li><b><span lang="ko">3단계</span><span lang="en">Phase 3</span></b><time>2032.3 – 2035.8</time><span lang="ko">동반진단칩 전임상 검증과 시작품 제작</span><span lang="en">Preclinical validation and prototypes of the chip</span></li></ol>
+            <p class="cp-pi"><span lang="ko">책임</span><span lang="en">Lead</span> <b><span lang="ko">박홍식 교수</span><span lang="en">Prof. Hong-Sik Park</span></b></p>
+          </div>
+        </div>
       </div>
-
       <dl class="partners">
-        <div><dt><span lang="ko">참여 기관</span><span lang="en">Institutions</span></dt><dd>K-MEDI hub · KIST · <span lang="ko">경북대학교병원</span><span lang="en">KNU Hospital</span></dd></div>
+        <div><dt><span lang="ko">참여 기관</span><span lang="en">Institutions</span></dt><dd>K-MEDI hub | KIST | <span lang="ko">경북대학교병원</span><span lang="en">KNU Hospital</span></dd></div>
         <div><dt><span lang="ko">협력 기업</span><span lang="en">Companies</span></dt><dd><span lang="ko">대구 지역 11개 기업</span><span lang="en">11 companies in Daegu</span></dd></div>
         <div><dt><span lang="ko">해외 기관</span><span lang="en">Overseas</span></dt><dd>Harvard Medical School</dd></div>
       </dl>
-      <a class="text-link" href="research.html#core"><span lang="ko">핵심과제 자세히 보기</span><span lang="en">More about the core projects</span></a>
+      <div class="vision-links">
+        <a class="text-link" href="about.html"><span lang="ko">사업단 소개 자세히 보기</span><span lang="en">More about N2C</span></a>
+        <a class="text-link" href="research.html#core"><span lang="ko">핵심과제 자세히 보기</span><span lang="en">More about the core projects</span></a>
+      </div>
     </div>
   </section>
 
@@ -239,34 +227,34 @@
       </div>
       <div class="program-grid">
         <article class="program">
-          <p class="who"><span lang="ko">박사후·신진연구자</span><span lang="en">Postdocs &amp; early-career</span></p>
+          <p class="who"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg></i><span lang="ko">박사후·신진연구자</span><span lang="en">Postdocs &amp; early-career</span></p>
           <ul>
-            <li><b><span lang="ko">Seed-PI 프로그램</span><span lang="en">Seed-PI Program</span></b><span><span lang="ko">독립 연구 프로젝트 · 연 5명</span><span lang="en">Own research project · 5 a year</span></span></li>
-            <li><b><span lang="ko">포스닥 펠로우십</span><span lang="en">Postdoc fellowship</span></b><span><span lang="ko">과제 공모 · 연 5명</span><span lang="en">Open call · 5 a year</span></span></li>
+            <li><b><span lang="ko">Seed-PI 프로그램</span><span lang="en">Seed-PI Program</span></b><span><span lang="ko">독립 연구 프로젝트 | 연 5명</span><span lang="en">Own research project | 5 a year</span></span></li>
+            <li><b><span lang="ko">포스닥 펠로우십</span><span lang="en">Postdoc fellowship</span></b><span><span lang="ko">과제 공모 | 연 5명</span><span lang="en">Open call | 5 a year</span></span></li>
             <li><b><span lang="ko">1:1 멘토 교수제</span><span lang="en">1:1 faculty mentoring</span></b><span><span lang="ko">초기 연구 정착 지원</span><span lang="en">Settling into independent research</span></span></li>
             <li><b><span lang="ko">비전임교원 발탁</span><span lang="en">Non-tenure-track faculty posts</span></b><span><span lang="ko">우수 연구원 대상</span><span lang="en">For outstanding researchers</span></span></li>
           </ul>
         </article>
         <article class="program">
-          <p class="who"><span lang="ko">대학원생</span><span lang="en">Graduate students</span></p>
+          <p class="who"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i><span lang="ko">대학원생</span><span lang="en">Graduate students</span></p>
           <ul>
-            <li><b><span lang="ko">BioMatrix 대학원</span><span lang="en">BioMatrix graduate program</span></b><span><span lang="ko">AI·바이오·공학 융복합 교육·연구</span><span lang="en">AI · bio · engineering convergence</span></span></li>
+            <li><b><span lang="ko">BioMatrix 대학원</span><span lang="en">BioMatrix graduate program</span></b><span><span lang="ko">AI·바이오·공학 융복합 교육·연구</span><span lang="en">AI | bio | engineering convergence</span></span></li>
             <li><b><span lang="ko">융합연구 스터디 공모</span><span lang="en">Convergence study groups</span></b><span><span lang="ko">연 5팀</span><span lang="en">5 teams a year</span></span></li>
             <li><b><span lang="ko">산학 연계 학기제 인턴십</span><span lang="en">Industry semester internship</span></b><span><span lang="ko">지역 기업 과제 수행</span><span lang="en">Projects with local companies</span></span></li>
-            <li><b><span lang="ko">글로벌 단기 연수</span><span lang="en">Global short-term training</span></b><span><span lang="ko">방학 중 · 4명 지원</span><span lang="en">During breaks · 4 students</span></span></li>
+            <li><b><span lang="ko">글로벌 단기 연수</span><span lang="en">Global short-term training</span></b><span><span lang="ko">방학 중 | 4명 지원</span><span lang="en">During breaks | 4 students</span></span></li>
           </ul>
         </article>
         <article class="program">
-          <p class="who"><span lang="ko">학부생</span><span lang="en">Undergraduates</span></p>
+          <p class="who"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></i><span lang="ko">학부생</span><span lang="en">Undergraduates</span></p>
           <ul>
-            <li><b><span lang="ko">연구 동아리</span><span lang="en">Research clubs</span></b><span><span lang="ko">연 20명 · 성과 발표회</span><span lang="en">20 students a year · showcase</span></span></li>
+            <li><b><span lang="ko">연구 동아리</span><span lang="en">Research clubs</span></b><span><span lang="ko">연 20명 | 성과 발표회</span><span lang="en">20 students a year | showcase</span></span></li>
             <li><b><span lang="ko">순환형 연구 인턴십</span><span lang="en">Lab rotation internship</span></b><span><span lang="ko">지역 연구소 연계</span><span lang="en">With regional institutes</span></span></li>
             <li><b><span lang="ko">AI-바이오 융합연구 입문 워크숍</span><span lang="en">Intro to AI-bio research</span></b><span><span lang="ko">연 2회</span><span lang="en">Twice a year</span></span></li>
             <li><b><span lang="ko">대학원 연구 진로 설명회</span><span lang="en">Graduate career sessions</span></b><span><span lang="ko">연 2회</span><span lang="en">Twice a year</span></span></li>
           </ul>
         </article>
         <article class="program">
-          <p class="who"><span lang="ko">공통·국제 교류</span><span lang="en">Common &amp; global</span></p>
+          <p class="who"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></i><span lang="ko">공통·국제 교류</span><span lang="en">Common &amp; global</span></p>
           <ul>
             <li><b><span lang="ko">AI·빅데이터 부트캠프</span><span lang="en">AI &amp; big data bootcamp</span></b><span><span lang="ko">데이터 집중 교육</span><span lang="en">Intensive data training</span></span></li>
             <li><b><span lang="ko">월례 화상 저널 미팅</span><span lang="en">Monthly online journal club</span></b><span><span lang="ko">해외 협력 연구진과 함께</span><span lang="en">With overseas partners</span></span></li>
@@ -276,9 +264,9 @@
         </article>
       </div>
       <div class="program-extra">
-        <a href="apply.html#open"><b><span lang="ko">모집 공고</span><span lang="en">Open calls</span></b><span><span lang="ko">지금 모집 중인 프로그램</span><span lang="en">Programs accepting applications</span></span></a>
-        <a href="programs.html#humanities"><b><span lang="ko">의료인문학 융합연구</span><span lang="en">Medical humanities research</span></b><span><span lang="ko">환자 경험 기반 의료 연구</span><span lang="en">Research based on patient experience</span></span></a>
-        <a href="programs.html#local"><b><span lang="ko">고교 연계 체험</span><span lang="en">High school program</span></b><span><span lang="ko">지역 고교생 대상</span><span lang="en">For local high school students</span></span></a>
+        <a href="apply.html#open"><i class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5 19.6 5.9A1 1 0 0 1 21 6.9v10.2a1 1 0 0 1-1.4.9L3 13.5a1 1 0 0 1-.8-1v-1.2a1 1 0 0 1 .8-.8z" fill="currentColor"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><b><span lang="ko">모집 공고</span><span lang="en">Open calls</span></b><span><span lang="ko">지금 모집 중인 프로그램</span><span lang="en">Programs accepting applications</span></span></a>
+        <a href="programs.html#humanities"><i class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="currentColor"/></svg></i><b><span lang="ko">의료인문학 융합연구</span><span lang="en">Medical humanities research</span></b><span><span lang="ko">환자 경험 기반 의료 연구</span><span lang="en">Research based on patient experience</span></span></a>
+        <a href="programs.html#local"><i class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" fill="currentColor"/><path class="cut" d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01" stroke-width="2" stroke-linecap="round"/></svg></i><b><span lang="ko">고교 연계 체험</span><span lang="en">High school program</span></b><span><span lang="ko">지역 고교생 대상</span><span lang="en">For local high school students</span></span></a>
       </div>
     </div>
   </section>
@@ -305,6 +293,7 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/home-ui.js"></script>
 <script type="module" src="js/home.js"></script>
 </body>
 </html>
