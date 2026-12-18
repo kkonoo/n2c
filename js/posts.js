@@ -9,11 +9,14 @@ export const bi = (ko, en) => `<span lang="ko">${ko}</span><span lang="en">${en}
 
 export const BOARDS = {
   notices: { ko: '공지사항', en: 'Notices' },
-  seminars: { ko: '세미나·워크숍', en: 'Seminars & Workshops' },
+  seminars: { ko: '세미나/워크숍', en: 'Seminars & Workshops' },
   news: { ko: '사업단 소식', en: 'News' },
 };
 
 export const boardType = v => (v in BOARDS ? v : 'notices');
+// 세미나·워크숍 글은 따로 모아 두지만, 게시판에서는 사업단 소식 안에 이 말머리로 함께 보여요
+export const listType = type => (type === 'seminars' ? 'news' : type);
+export const SEMINAR_TAG = '세미나/워크숍';
 
 const DAY_KO = ['일', '월', '화', '수', '목', '금', '토'];
 const DAY_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -117,6 +120,13 @@ export async function listPosts(type, n, after) {
   if (after) parts.splice(2, 0, fs.startAfter(after));
   const snap = await fs.getDocs(fs.query(...parts));
   return { posts: snap.docs.map(toPost), last: snap.docs.at(-1) };
+}
+
+// 게시판의 글을 모두 최신순으로 (소식과 세미나를 섞어 보여 줄 때)
+export async function allPosts(type) {
+  const { db, fs } = await firestore();
+  const snap = await fs.getDocs(fs.query(fs.collection(db, type), fs.orderBy('date', 'desc')));
+  return snap.docs.map(toPost);
 }
 
 // 게시판의 글 수 (글을 내려받지 않고 세기만 해요)

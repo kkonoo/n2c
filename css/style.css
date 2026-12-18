@@ -450,8 +450,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
 .subnav a.on { color: var(--accent); border-bottom-color: var(--accent); }
 
 .board { min-height: 40vh; padding-top: 40px; padding-bottom: 88px; }
-.board .post-list, .board .seminar-list { border-top: 2px solid var(--text); }
-.board .seminar-list p { margin: 0; }
+.board .post-list { border-top: 2px solid var(--text); }
 .post-list .pinned a { background: var(--surface-2); padding-inline: 12px; }
 .tag.pin { color: #fff; background: var(--navy); }
 :root[data-theme="dark"] .tag.pin { background: var(--accent-soft); color: var(--accent); }
