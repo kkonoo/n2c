@@ -67,7 +67,7 @@ export function initPosts({ db, fs, email, toast }) {
     $('#categoryList').innerHTML = CATEGORIES[board].map(c => `<option value="${c}">`).join('');
     const p = post || { date: today() };
     for (const k of ['title', 'category', 'date', 'eventDate', 'body', 'time', 'speaker', 'affiliation', 'place']) f[k].value = p[k] || '';
-    f.newsPlace.value = board === 'news' ? p.place || '' : '';
+    f.newsPlace.value = board !== 'seminars' ? p.place || '' : '';
     f.pinned.checked = !!p.pinned;
     linkRows.innerHTML = '';
     (p.links || []).forEach(addLink);
@@ -115,9 +115,9 @@ export function initPosts({ db, fs, email, toast }) {
       updatedAt: fs.serverTimestamp(),
       updatedBy: email,
     };
-    // 행사 소식은 개최일을 넣으면 사업단 소식 달력에 그날로 보여요
-    if (board === 'news' && f.eventDate.value) data.eventDate = f.eventDate.value;
-    if (board === 'news' && f.newsPlace.value.trim()) data.place = f.newsPlace.value.trim();
+    // 행사 글(소식·공지)은 개최일을 넣으면 사업단 소식 달력에 그날로 보여요
+    if (board !== 'seminars' && f.eventDate.value) data.eventDate = f.eventDate.value;
+    if (board !== 'seminars' && f.newsPlace.value.trim()) data.place = f.newsPlace.value.trim();
     if (board === 'seminars') {
       for (const k of ['time', 'speaker', 'affiliation', 'place']) data[k] = f[k].value.trim();
     }

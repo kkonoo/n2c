@@ -87,12 +87,13 @@ async function showNotices() {
     + rest.slice((page - 1) * PAGE, page * PAGE).map(p => postItem(p.board, p)).join(''));
 }
 
-// 사업단 소식: 월간 캘린더와 그달 목록. 소식 글은 쓴 날, 행사 소식은 개최일(eventDate), 세미나·워크숍은 여는 날에 보여요.
+// 사업단 소식: 월간 캘린더와 그달 목록. 소식 글은 쓴 날, 행사 글(소식, 공지의 '행사' 분류)은 개최일(eventDate, 없으면 쓴 날), 세미나·워크숍은 여는 날에 보여요.
 // 달은 주소의 &month=2026-12, 없으면 이번 달
 async function showCalendar() {
-  const [news, seminars] = await Promise.all([allPosts('news'), allPosts('seminars')]);
+  const [news, seminars, notices] = await Promise.all([allPosts('news'), allPosts('seminars'), allPosts('notices')]);
   const items = [
     ...news.map(p => ({ ...p, board: 'news', date: p.eventDate || p.date })),
+    ...notices.filter(p => p.category === '행사').map(p => ({ ...p, board: 'notices', date: p.eventDate || p.date })),
     ...seminars.map(p => ({ ...p, board: 'seminars', category: SEMINAR_TAG })),
   ].sort((a, b) => a.date.localeCompare(b.date));
   const now = today();
