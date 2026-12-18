@@ -215,8 +215,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
 :root[data-lang="en"] .hero h1 { max-width: 15em; font-size: clamp(30px, 4.2vw, 50px); letter-spacing: -.025em; }
 .lead { margin: 0; max-width: 36em; font-size: clamp(16px, 1.6vw, 18.5px); line-height: 1.7; color: rgba(255, 255, 255, .78); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
-/* 사업단 현판: 버튼 바로 오른쪽에 붙이고, 위아래 음수 여백으로 표지 높이는 그대로. 좁은 화면에서는 버튼 아래로 */
-.hero-plaque { align-self: flex-start; width: 200px; height: auto; margin: -24px 0 -110px 26px; border-radius: 8px; box-shadow: 0 12px 32px rgba(0, 0, 0, .45); }
+/* 사업단 현판: 제목 두 줄 왼쪽에 같은 높이로 (좁은 화면에서는 제목 위) */
+.hero-title { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 32px); margin-bottom: 18px; }
+.hero-title h1 { margin: 0; }
+.hero-plaque { flex: none; width: auto; height: calc(2 * 1.22 * clamp(32px, 5.2vw, 58px)); border-radius: 8px; box-shadow: 0 12px 32px rgba(0, 0, 0, .45); }
 
 
 /* ---------- 공지·세미나 ---------- */
@@ -805,7 +807,8 @@ a.paper:hover { color: var(--accent); text-decoration-color: currentColor; }
   .tool-btn { min-width: 34px; height: 34px; padding: 0 6px; }
   .section, .sub-section { padding: 64px 0; }
   .hero { padding: 48px 0 56px; }
-  .hero-plaque { width: 180px; margin: 10px 0 0; }
+  .hero-title { flex-direction: column; align-items: flex-start; }
+  .hero-plaque { height: auto; width: 150px; }
   .hero-art { width: 100%; opacity: .5; }
   .program-grid { grid-template-columns: 1fr; }
   /* 휴대폰: 소식 카드는 한 줄로 두고 옆으로 밀어 봐요 */
