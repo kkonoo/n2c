@@ -39,7 +39,24 @@ const isNew = d => Date.now() - new Date(d + 'T00:00:00') < 7 * 864e5;
 export const safeUrl = u => (/^https?:\/\//i.test(u || '') ? u : null);
 // 첨부 링크가 사진인지: 이름이나 주소가 사진 확장자로 끝나면 (주소는 safeUrl을 거친 것)
 export const IMAGE = /\.(jpe?g|png|gif|webp)$/i;
-export const isImage = l => IMAGE.test(l.label || '') || IMAGE.test(new URL(l.url).pathname);
+// 구글 드라이브 파일 공유 링크(…/file/d/ID/view, open?id=ID, uc?id=ID)는 파일 ID를 꺼내 사진으로 보여 줘요
+// (드라이브에서 ‘링크가 있는 모든 사용자’로 공유해야 보여요)
+export function driveId(u) {
+  try {
+    const x = new URL(u);
+    if (!/^(drive|docs)\.google\.com$/.test(x.hostname)) return null;
+    const id = x.pathname.match(/\/file\/d\/([\w-]+)/)?.[1] || (/^\/(open|uc|thumbnail)$/.test(x.pathname) && x.searchParams.get('id'));
+    return /^[\w-]{10,}$/.test(id || '') ? id : null;
+  } catch { return null; }
+}
+export const isImage = l => IMAGE.test(l.label || '') || IMAGE.test(new URL(l.url).pathname) || !!driveId(l.url);
+// 사진 <img>: 드라이브 링크는 이미지 주소로 바꾸고, 안 열리면 드라이브 미리보기 주소로 한 번 더
+export function photoImg(url, alt = '') {
+  const id = driveId(url);
+  const src = id ? `https://lh3.googleusercontent.com/d/${id}=w1600` : url;
+  const fallback = id ? ` onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=${id}&amp;sz=w1600'"` : '';
+  return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"${fallback}>`;
+}
 export const postUrl = (type, id) => `post.html?type=${type}&id=${encodeURIComponent(id)}`;
 
 // 쪽 번호: 1 … 4 5 6 … 20 처럼 처음·끝과 지금 쪽 둘레만
@@ -52,7 +69,7 @@ export function pageNumbers(cur, last) {
 export function renderBody(text) {
   return String(text || '').trim().split(/\n{2,}/).map(para =>
     '<p>' + esc(para)
-      .replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`)
+      .replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${driveId(u.replaceAll('&amp;', '&')) ? photoImg(u.replaceAll('&amp;', '&')) : u}</a>`)
       .replace(/\n/g, '<br>') + '</p>'
   ).join('');
 }
@@ -85,7 +102,7 @@ export function seminarItem(p, withTitle = false) {
 export function newsCard(p) {
   const photo = (p.links || []).find(l => safeUrl(l.url) && isImage(l));
   return `<a class="news-card" href="${postUrl('news', p.id)}">
-    <span class="news-thumb">${photo ? `<img src="${esc(photo.url)}" alt="" loading="lazy">` : '<img class="logo" src="img/n2c-mark.png" alt="">'}</span>
+    <span class="news-thumb">${photo ? photoImg(photo.url) : '<img class="logo" src="img/n2c-mark.png" alt="">'}</span>
     ${tag(p.category)}<h3>${esc(p.title)}</h3><time datetime="${p.date}">${dotDate(p.date)}</time>
   </a>`;
 }

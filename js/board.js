@@ -1,7 +1,7 @@
 // 게시판 목록(board.html)과 글 보기(post.html)
 import {
   enabled, BOARDS, boardType, listPosts, countPosts, pinnedPosts, getPost, MSG, bi, pageNumbers,
-  postItem, seminarItem, esc, dotDate, weekdayBi, renderBody, safeUrl, IMAGE, isImage,
+  postItem, seminarItem, esc, dotDate, weekdayBi, renderBody, safeUrl, IMAGE, isImage, photoImg,
 } from './posts.js';
 
 const SIZES = [10, 25, 50, 100];
@@ -117,7 +117,7 @@ async function showPost() {
     <p class="article-cat"><a href="board.html?type=${type}">${bi(label.ko, label.en)}</a>${p.category ? `<span class="tag" data-cat="${esc(p.category)}">${esc(p.category)}</span>` : ''}</p>
     <h1>${esc(p.title)}</h1>
     <dl class="article-meta">${meta.filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-    ${photos.length ? `<div class="article-photos">${photos.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener"><img src="${esc(l.url)}" alt="${esc((l.label || '').replace(IMAGE, ''))}" loading="lazy"></a>`).join('')}</div>` : ''}
+    ${photos.length ? `<div class="article-photos">${photos.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${photoImg(l.url, (l.label || '').replace(IMAGE, ''))}</a>`).join('')}</div>` : ''}
     <div class="article-body">${renderBody(p.body)}</div>
     ${files.length ? `<ul class="attach">${files.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || l.url)}</a></li>`).join('')}</ul>` : ''}
     ${backBtn}

@@ -463,6 +463,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
 .article-photos img { display: block; max-width: 100%; height: auto; border-radius: 10px; }
 .article-body p { margin: 0 0 1.1em; font-size: 16.5px; line-height: 1.85; color: var(--body); }
 .article-body a { color: var(--accent); word-break: break-all; }
+.article-body img { display: block; max-width: 100%; height: auto; border-radius: 10px; }
 .attach { list-style: none; margin: 32px 0 0; padding: 18px 22px; border-radius: 12px; background: var(--surface-2); }
 .attach li + li { margin-top: 8px; }
 .attach a { color: var(--accent); font-weight: 600; text-decoration: none; word-break: break-all; }
