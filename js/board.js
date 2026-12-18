@@ -87,12 +87,12 @@ async function showNotices() {
     + rest.slice((page - 1) * PAGE, page * PAGE).map(p => postItem(p.board, p)).join(''));
 }
 
-// 사업단 소식: 월간 캘린더와 그달 목록. 소식 글은 쓴 날, 세미나·워크숍은 여는 날에 보여요.
+// 사업단 소식: 월간 캘린더와 그달 목록. 소식 글은 쓴 날, 행사 소식은 개최일(eventDate), 세미나·워크숍은 여는 날에 보여요.
 // 달은 주소의 &month=2026-12, 없으면 이번 달
 async function showCalendar() {
   const [news, seminars] = await Promise.all([allPosts('news'), allPosts('seminars')]);
   const items = [
-    ...news.map(p => ({ ...p, board: 'news' })),
+    ...news.map(p => ({ ...p, board: 'news', date: p.eventDate || p.date })),
     ...seminars.map(p => ({ ...p, board: 'seminars', category: SEMINAR_TAG })),
   ].sort((a, b) => a.date.localeCompare(b.date));
   const now = today();
@@ -184,7 +184,8 @@ async function showPost() {
     ? [[bi('일시', 'When'), `${dotDate(p.date)} (${weekdayBi(p.date)}) ${esc(p.time || '')}`.trim()],
        [bi('연사·강사', 'Speaker'), esc([p.speaker, p.affiliation].filter(Boolean).join(' · '))],
        [bi('장소', 'Venue'), esc(p.place || '')]]
-    : [[bi('작성일', 'Date'), dotDate(p.date)]];
+    : [[bi('작성일', 'Date'), dotDate(p.date)],
+       [bi('개최일', 'Event date'), p.eventDate ? `${dotDate(p.eventDate)} (${weekdayBi(p.eventDate)})` : '']];
   const cat = type === 'seminars' ? SEMINAR_TAG : p.category;
   const links = (p.links || []).filter(l => safeUrl(l.url));
   // 사진 첨부는 본문 위에 그림으로 보여 줘요 (소식 사진, 세미나 포스터 등)

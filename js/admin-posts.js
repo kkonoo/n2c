@@ -6,7 +6,7 @@ import { createPager } from './admin-pager.js';
 const CATEGORIES = {
   notices: ['공지', '모집', '채용', '행사', '수상'],
   seminars: [],
-  news: ['언론 보도', '성과', '동정', '수상'],
+  news: ['언론 보도', '성과', '동정', '수상', '행사'],
 };
 const MAX_LINKS = 10;   // firestore.rules와 같게
 
@@ -66,7 +66,7 @@ export function initPosts({ db, fs, email, toast }) {
     dialog.querySelectorAll('[data-not]').forEach(el => (el.hidden = el.dataset.not.split(' ').includes(board)));
     $('#categoryList').innerHTML = CATEGORIES[board].map(c => `<option value="${c}">`).join('');
     const p = post || { date: today() };
-    for (const k of ['title', 'category', 'date', 'body', 'time', 'speaker', 'affiliation', 'place']) f[k].value = p[k] || '';
+    for (const k of ['title', 'category', 'date', 'eventDate', 'body', 'time', 'speaker', 'affiliation', 'place']) f[k].value = p[k] || '';
     f.pinned.checked = !!p.pinned;
     linkRows.innerHTML = '';
     (p.links || []).forEach(addLink);
@@ -114,6 +114,8 @@ export function initPosts({ db, fs, email, toast }) {
       updatedAt: fs.serverTimestamp(),
       updatedBy: email,
     };
+    // 행사 소식은 개최일을 넣으면 사업단 소식 달력에 그날로 보여요
+    if (board === 'news' && f.eventDate.value) data.eventDate = f.eventDate.value;
     if (board === 'seminars') {
       for (const k of ['time', 'speaker', 'affiliation', 'place']) data[k] = f[k].value.trim();
     }
