@@ -223,6 +223,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
 :root[data-lang="en"] .hero h1 { max-width: 15em; font-size: clamp(30px, 4.2vw, 50px); letter-spacing: -.025em; }
 .lead { margin: 0; max-width: 36em; font-size: clamp(16px, 1.6vw, 18.5px); line-height: 1.7; color: rgba(255, 255, 255, .78); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+/* 사업단 현판: 버튼 오른쪽에 띄워 표지 높이는 그대로, 좁은 화면에서는 버튼 아래로 */
+.hero-actions { position: relative; }
+.hero-plaque { position: absolute; left: 310px; top: -24px; width: 200px; height: auto; border-radius: 8px; box-shadow: 0 12px 32px rgba(0, 0, 0, .45); }
 
 
 /* ---------- 공지·세미나 ---------- */
@@ -811,6 +814,7 @@ a.paper:hover { color: var(--accent); text-decoration-color: currentColor; }
   .tool-btn { min-width: 34px; height: 34px; padding: 0 6px; }
   .section, .sub-section { padding: 64px 0; }
   .hero { padding: 48px 0 56px; }
+  .hero-plaque { position: static; width: 180px; margin-top: 10px; }
   .hero-art { width: 100%; opacity: .5; }
   .program-grid { grid-template-columns: 1fr; }
   /* 휴대폰: 소식 카드는 한 줄로 두고 옆으로 밀어 봐요 */
